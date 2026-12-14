@@ -1,3 +1,29 @@
+# Shadow AI Detector and Shadow AI Sensor: downloads
+
+This repository holds downloads and install steps only. It contains no source code. It has two products, each with its own release:
+
+- **Shadow AI Sensor 0.2.0** (network discovery, commercial use license required)
+- **Shadow AI Detector 0.1.0** (on computers)
+
+## Shadow AI Sensor 0.2.0 (preview)
+
+A GT App that finds AI use on your network, before Shadow AI Detector goes on computers. It reads a mirror port or tap, capture files, DNS server logs and proxy logs, and reports metadata only (never message content) to your GT Edge AI Server.
+
+**Commercial use license required.** No support included. For licenses or support: https://gtedge.ai
+
+Get the files from the [Releases page](https://github.com/GT-Edge-AI/shadow-ai-detector/releases). Look for the release named "Shadow AI Sensor 0.2.0 (preview)" (tag sensor-0.2.0).
+
+| For | File |
+|---|---|
+| Red Hat Enterprise Linux, Rocky Linux, AlmaLinux 9 | gtedge-shadow-ai-sensor-0.2.0-1.el9.noarch.rpm |
+| Red Hat Enterprise Linux, Rocky Linux, AlmaLinux 10 | gtedge-shadow-ai-sensor-0.2.0-1.el10.noarch.rpm |
+| Debian, Ubuntu 22.04 and 24.04 | gtedge-shadow-ai-sensor_0.2.0-1_all.deb |
+| Container image (docker load) | gtedge-shadow-ai-sensor-0.2.0-oci.tar.gz |
+
+Check each file against SHA256SUMS-sensor. Unsigned preview build.
+
+---
+
 # Shadow AI Detector
 
 Downloads for **Shadow AI Detector**, a GT App from GT Edge AI. This repository holds downloads and install steps only. It contains no source code.
