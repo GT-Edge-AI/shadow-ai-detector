@@ -33,7 +33,7 @@ Downloads for **Shadow AI Detector**, a GT App from GT Edge AI. This repository 
 
 ## What it does
 
-Shadow AI Detector (SAD) helps you find local and unsanctioned AI on your network and on your computers. **It needs a GT Edge AI Server** ([gtedge.ai/downloads](https://gtedge.ai/downloads/)).
+Shadow AI Detector (SHAID) helps you find local and unsanctioned AI on your network and on your computers. **It needs a GT Edge AI Server** ([gtedge.ai/downloads](https://gtedge.ai/downloads/)).
 
 - **Local AI servers on your network.** Scan now from the dashboard or the command line (scheduled scans are opt-in). It looks for Ollama, LM Studio, llama.cpp, vLLM, LocalAI, Open WebUI, Jan, GPT4All, KoboldCpp, ComfyUI, Gradio and text-generation-webui, and lists their models where the server shows them. It uses TCP connects and read-only HTTP GET requests at a polite rate (25 per second by default). No passwords, no exploits, nothing is changed on other hosts. Only scan networks you own or are allowed to test.
 - **Model flags.** Models are flagged by name as abliterated (safety training removed), uncensored, or from Chinese developers.
@@ -68,7 +68,7 @@ Get the files from the [Releases page](https://github.com/GT-Edge-AI/shadow-ai-d
 
 ## A GT Edge AI Server is required
 
-Shadow AI Detector (SAD) always reports to a GT Edge AI Server. The server is where you view and manage findings, set policies and manage licenses. Get the server at https://gtedge.ai/downloads/. Until SAD is connected, the dashboard shows "Connect to your GT Edge AI Server" and no checks run.
+Shadow AI Detector (SHAID) always reports to a GT Edge AI Server. The server is where you view and manage findings, set policies and manage licenses. Get the server at https://gtedge.ai/downloads/. Until SHAID is connected, the dashboard shows "Connect to your GT Edge AI Server" and no checks run.
 
 The server can be on your network or at a public internet address (for example behind a reverse proxy or Cloudflare).
 
@@ -78,12 +78,12 @@ Your administrator gives you the server's endpoint URL. The server's /enroll pag
 
     sudo shadow-ai-detector register --server https://sad.example.com
 
-Or open http://127.0.0.1:9190/ and select Register. The request comes from this computer. It sends the device name, operating system, app version, user name and world region. An administrator approves it on the server (Notifications > Endpoints waiting to be authenticated and authorized). After approval, SAD gets its credential by itself and starts. If the request is declined, SAD shows "Registration declined". Each approved computer uses one endpoint license on the server.
+Or open http://127.0.0.1:9190/ and select Register. The request comes from this computer. It sends the device name, operating system, app version, user name and world region. An administrator approves it on the server (Notifications > Endpoints waiting to be authenticated and authorized). After approval, SHAID gets its credential by itself and starts. If the request is declined, SHAID shows "Registration declined". Each approved computer uses one endpoint license on the server.
 
 ### Or set the server URL and token yourself
 
 1. In the server console open **Shadow AI > Detector tokens** and create a token for this computer (or a group of computers).
-2. Connect SAD, using one of these:
+2. Connect SHAID, using one of these:
    - Dashboard (first run): open http://127.0.0.1:9190/, enter the server URL and the token, then select Connect.
    - Command line (asks for the URL and token when you leave them out):
 
@@ -105,15 +105,15 @@ Connection details:
 
 ## Data residency: logs stay in the host's world region
 
-SAD sends logs only to a GT Edge AI Server in the same world region as the host. The regions are US, Canada, EU/EEA, UK, Asia-Pacific, Middle East, Latin America and Africa.
+SHAID sends logs only to a GT Edge AI Server in the same world region as the host. The regions are US, Canada, EU/EEA, UK, Asia-Pacific, Middle East, Latin America and Africa.
 
-- **Host region.** SAD looks up the country of the host's public address in a bundled offline database (DB-IP Lite) and cross-checks it with the time zone and locale of the operating system. The public address comes from the server, so it is never trusted alone. An admin can pin the host region in config.json ("region": {"host": "EU"}).
-- **Server region.** The server declares its region over HTTPS (/v1/region). SAD checks that against the location of the server's address. If the server is behind Cloudflare or another anycast CDN, its address does not show where it is. In that case SAD relies on the declared region plus the expected region the admin set for that server, and records this in the audit log.
-- **Regional servers and travel.** The server pushes a list of regional GT Edge AI Servers, each with its own URL, token and region. SAD picks the server for the host's current region and checks again when the host region changes, for example when a laptop travels. On the dashboard and in GT Edge Desktop you can switch servers, but only among the servers the server provided that pass the check for your current region. Logs are queued by the region where they were collected and only go to a server for that region. They are never moved to another region.
-- **Enforce geofenced SAD log collection.** This setting is set only on the GT Edge AI Server: globally, per group or site, or per detector. It is pushed with the detector's regular policy sync over the authenticated HTTPS connection and cached on the computer. SAD shows it read-only, with "set by server <name>" and the last sync time.
-  - **On** (the default, and what SAD uses until it gets its first policy): logs go only to a server in the same region. If there isn't one, logs stay encrypted on the computer and an alert shows.
+- **Host region.** SHAID looks up the country of the host's public address in a bundled offline database (DB-IP Lite) and cross-checks it with the time zone and locale of the operating system. The public address comes from the server, so it is never trusted alone. An admin can pin the host region in config.json ("region": {"host": "EU"}).
+- **Server region.** The server declares its region over HTTPS (/v1/region). SHAID checks that against the location of the server's address. If the server is behind Cloudflare or another anycast CDN, its address does not show where it is. In that case SHAID relies on the declared region plus the expected region the admin set for that server, and records this in the audit log.
+- **Regional servers and travel.** The server pushes a list of regional GT Edge AI Servers, each with its own URL, token and region. SHAID picks the server for the host's current region and checks again when the host region changes, for example when a laptop travels. On the dashboard and in GT Edge Desktop you can switch servers, but only among the servers the server provided that pass the check for your current region. Logs are queued by the region where they were collected and only go to a server for that region. They are never moved to another region.
+- **Enforce geofenced SHAID log collection.** This setting is set only on the GT Edge AI Server: globally, per group or site, or per detector. It is pushed with the detector's regular policy sync over the authenticated HTTPS connection and cached on the computer. SHAID shows it read-only, with "set by server <name>" and the last sync time.
+  - **On** (the default, and what SHAID uses until it gets its first policy): logs go only to a server in the same region. If there isn't one, logs stay encrypted on the computer and an alert shows.
   - **Off:** if there is no server in the region, logs go to the default server. The audit log records this and the server flags the logs.
-- **Mismatch or unknown region.** SAD sends nothing and keeps the logs in the encrypted queue. It shows an alert on the dashboard and in GT Edge Desktop. It sends the server a short report with metadata only (regions, server names, status), never log contents. It checks again every 5 minutes (every 15 minutes after a match).
+- **Mismatch or unknown region.** SHAID sends nothing and keeps the logs in the encrypted queue. It shows an alert on the dashboard and in GT Edge Desktop. It sends the server a short report with metadata only (regions, server names, status), never log contents. It checks again every 5 minutes (every 15 minutes after a match).
 - **Audit.** Every check is written to region-audit.log in the state folder (/var/lib/shadow-ai-detector on Linux). Tokens are never written there.
 - **Check it yourself:** run shadow-ai-detector region.
 
@@ -142,10 +142,10 @@ Model files are found by content, not by name: GGUF and GGML magic bytes, safete
 
 ## Tamper protection
 
-- **Heartbeat:** SAD checks in at the interval your server sets. If it goes quiet, the server shows "SAD not reporting".
+- **Heartbeat:** SHAID checks in at the interval your server sets. If it goes quiet, the server shows "SHAID not reporting".
 - **Watchdog:**
-  - On Linux, systemd restarts SAD if it stops or hangs (Restart=always, WatchdogSec).
-  - On Windows, a watchdog task checks every 5 minutes and restarts SAD.
+  - On Linux, systemd restarts SHAID if it stops or hangs (Restart=always, WatchdogSec).
+  - On Windows, a watchdog task checks every 5 minutes and restarts SHAID.
   - A stop, a crash and a watchdog restart are all reported.
 - **Removal needs a one-time code from your administrator** while this computer is managed by a server. Example:
 
@@ -155,7 +155,7 @@ Model files are found by content, not by name: GGUF and GGML magic bytes, safete
 - **Sealed logs:** every log entry is signed with this computer's own key and chained to the one before it. The server flags missing, changed or replayed entries.
 - **Checks:**
   - Firewall rules, hosts entries or DNS answers that block the GT server.
-  - Changes to the SAD program or its settings file made outside SAD.
+  - Changes to the SHAID program or its settings file made outside SHAID.
   - Clock changes.
 - **Evasion signs:**
   - Personal VPN and proxy apps or tunnel interfaces.
@@ -167,15 +167,15 @@ Every finding goes to your server's Notifications with a severity (info, low, me
 
 ### Limits
 
-- An administrator (root) of this computer can still stop or remove SAD. Tamper protection makes that visible to your organisation. It cannot make it impossible.
-- A VPN, DNS over HTTPS, or a proxy can get around DNS and address blocking. SAD reports these but cannot see inside them.
-- USB drives and other removable media are detect-only. Model files on them are reported when SAD scans the user folders.
-- Phones and unmanaged devices cannot run SAD. Block AI services for them at the network: your firewall, DNS filter or GT Edge gateway.
-- Inside WSL and virtual machines, SAD sees that they are running, plus AI tools in containers. It does not scan their file systems.
+- An administrator (root) of this computer can still stop or remove SHAID. Tamper protection makes that visible to your organisation. It cannot make it impossible.
+- A VPN, DNS over HTTPS, or a proxy can get around DNS and address blocking. SHAID reports these but cannot see inside them.
+- USB drives and other removable media are detect-only. Model files on them are reported when SHAID scans the user folders.
+- Phones and unmanaged devices cannot run SHAID. Block AI services for them at the network: your firewall, DNS filter or GT Edge gateway.
+- Inside WSL and virtual machines, SHAID sees that they are running, plus AI tools in containers. It does not scan their file systems.
 
 ## Licenses
 
-Endpoint licenses (seats) for SAD and GT Edge Desktop are managed on your GT Edge AI Server. Without a license key the server runs the free tier, which includes 5 free commercial use licenses. When a computer connects and a seat is free, SAD turns on by itself. Otherwise it waits and the server admin sees an alert.
+Endpoint licenses (seats) for SHAID and GT Edge Desktop are managed on your GT Edge AI Server. Without a license key the server runs the free tier, which includes 5 free commercial use licenses. When a computer connects and a seat is free, SHAID turns on by itself. Otherwise it waits and the server admin sees an alert.
 
 ## Model download repositories covered
 
