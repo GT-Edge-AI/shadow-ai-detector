@@ -35,9 +35,9 @@ Downloads for **Shadow AI Detector**, a GT App from GT Edge AI. This repository 
 
 Shadow AI Detector (SHAID) helps you find local and unsanctioned AI on your network and on your computers. **It needs a GT Edge AI Server** ([gtedge.ai/downloads](https://gtedge.ai/downloads/)).
 
-- **Local AI servers on your network.** Scan now from the dashboard or the command line (scheduled scans are opt-in). It looks for Ollama, LM Studio, llama.cpp, vLLM, LocalAI, Open WebUI, Jan, GPT4All, KoboldCpp, ComfyUI, Gradio and text-generation-webui, and lists their models where the server shows them. It uses TCP connects and read-only HTTP GET requests at a polite rate (25 per second by default). No passwords, no exploits, nothing is changed on other hosts. Only scan networks you own or are allowed to test.
+- **Local AI servers on your network.** Scan now from the dashboard or the command line (scheduled scans are opt-in). It looks for third-party local runtimes, LM Studio, llama.cpp, vLLM, LocalAI, Open WebUI, Jan, GPT4All, KoboldCpp, ComfyUI, Gradio and text-generation-webui, and lists their models where the server shows them. It uses TCP connects and read-only HTTP GET requests at a polite rate (25 per second by default). No passwords, no exploits, nothing is changed on other hosts. Only scan networks you own or are allowed to test.
 - **Model flags.** Models are flagged by name as abliterated (safety training removed), uncensored, or from Chinese developers.
-- **This computer.** AI apps that are running, local AI servers on this computer, and model files on disk (Ollama, LM Studio, Hugging Face cache, GPT4All, Jan, llama.cpp, ComfyUI and others) with their size.
+- **This computer.** AI apps that are running, local AI servers on this computer, and model files on disk (third-party local runtime caches, LM Studio, Hugging Face cache, GPT4All, Jan, llama.cpp, ComfyUI and others) with their size.
 - **Model download repositories.** It watches this computer's connections to global model hubs, mirrors and their download CDNs (listed below), and to AI services. On Linux it also counts the data received and flags 100 MB or more in one minute as a large transfer. On Windows it also reads the DNS client cache. As an option it can act as a DNS forwarder so you can see the lookups of other devices on your network.
 - **Local dashboard** at http://127.0.0.1:9190/ with CSV export. Findings go to the Shadow AI panel of your GT Edge AI Server (required), only to a server in this computer's world region.
 
@@ -183,7 +183,7 @@ Endpoint licenses (seats) for SHAID and GT Edge Desktop are managed on your GT E
 |---|---|---|---|---|
 | Hugging Face | Hugging Face | US | medium | huggingface.co, hf.co |
 | HF-Mirror and other Hugging Face mirrors | Community mirrors | CN | high | hf-mirror.com, aifasthub.com |
-| Ollama registry | Ollama | US | medium | ollama.com, ollama.ai, registry.ollama.ai, dd20bb891979d25aebc8bec07b2b3bbc.r2.cloudflarestorage.com |
+| Third-party local runtime registry | third-party | US | medium | ollama.com, ollama.ai, registry.ollama.ai, dd20bb891979d25aebc8bec07b2b3bbc.r2.cloudflarestorage.com |
 | ModelScope | Alibaba | CN | high | modelscope.cn, modelscope.ai, modelscope.oss-cn-beijing.aliyuncs.com |
 | Civitai | Civitai | US | high | civitai.com, civitai.green, civitai-delivery-worker-prod.5ac0637cfd0766c97916cefa3764fbdf.r2.cloudflarestorage.com |
 | Kaggle Models | Google | US | medium | kaggle.com, tfhub.dev |
